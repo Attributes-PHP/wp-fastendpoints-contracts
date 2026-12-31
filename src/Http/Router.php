@@ -115,6 +115,24 @@ interface Router
     public function getSubRouters(): array;
 
     /**
+     * Registers an endpoint that serves the complete OpenAPI specification of
+     * the site: every route registered in WordPress is discovered from the
+     * route registry, and the endpoints of this router and its sub-routers are
+     * enriched with the metadata derived from their declarations — handler
+     * signatures describe the input, the models given to Endpoint::returns()
+     * describe the output, and the #[OpenApi] attribute documents the rest.
+     *
+     * @param  string  $route  Route of the specification endpoint, relative to the router base.
+     * @param  string|null  $title  Title of the specification. Defaults to the site name.
+     * @param  string|null  $version  Version of the specification. Default value: '1.0.0'.
+     */
+    public function openapi(
+        string $route = 'openapi.json',
+        ?string $title = null,
+        ?string $version = null
+    ): Endpoint;
+
+    /**
      * Specifies a set of plugins that are needed by this router and all sub-routers
      */
     public function depends(string|array $plugins): self;
