@@ -4,7 +4,7 @@ Holds common contracts for **[WP-FastEndpoints](https://github.com/matapatos/wp-
 
 ## Requirements
 
-- PHP 8.1+
+- PHP 8.3+
 
 ## Installation
 

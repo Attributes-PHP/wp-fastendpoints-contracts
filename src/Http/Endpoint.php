@@ -76,4 +76,25 @@ interface Endpoint
      * @internal
      */
     public function getFullRoute(): string;
+
+    /**
+     * Retrieves the HTTP method of the endpoint
+     *
+     * @internal
+     */
+    public function getMethod(): string;
+
+    /**
+     * Retrieves the handler of the endpoint
+     *
+     * @internal
+     */
+    public function getHandler(): callable;
+
+    /**
+     * Retrieves the response schema declared through returns(), if any
+     *
+     * @internal
+     */
+    public function getResponseSchema(): string|object|null;
 }
