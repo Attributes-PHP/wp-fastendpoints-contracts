@@ -97,4 +97,11 @@ interface Endpoint
      * @internal
      */
     public function getResponseSchema(): string|object|null;
+
+    /**
+     * Retrieves the capabilities declared through hasCap()
+     *
+     * @internal
+     */
+    public function getCapabilities(): array;
 }
